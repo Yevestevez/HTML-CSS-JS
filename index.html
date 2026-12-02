@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>HTML, CSS and JavaScript — a simple web demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111827;
+      background: #f3f6fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: #f3f6fb;
+    }
+
+    main {
+      width: min(100% - 56px, 1440px);
+      margin: 0 auto;
+      padding: 56px 0 48px;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 32px;
+      font-size: clamp(3rem, 6vw, 5rem);
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .intro {
+      max-width: 900px;
+      margin-bottom: 38px;
+      margin-right: auto;
+      margin-left: auto;
+      color: #111827;
+      font-size: 1.45rem;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .language-card, .demo-card, .talk-card {
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .language-card { padding: 24px 26px; }
+
+    .language-card:nth-child(1) { background: #ffd400; }
+    .language-card:nth-child(2) { background: #ff6542; }
+    .language-card:nth-child(3) { background: #00d9b8; }
+
+    .language-card h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 11px;
+      font-size: 1.35rem;
+    }
+
+    .language-card p {
+      margin-bottom: 0;
+      color: #111827;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    .number {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 8px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .demo-card { padding: 30px; }
+
+    .demo-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .demo-heading h2 {
+      margin-bottom: 5px;
+      font-size: 1.6rem;
+      text-align: center;
+    }
+
+    .demo-heading p {
+      margin-bottom: 0;
+      color: #111827;
+      font-size: 1.12rem;
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 22px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #f3f6fb;
+    }
+
+    .mode-button {
+      flex: 1 1 145px;
+      min-height: 58px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #111827;
+      font: inherit;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: filter 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mode-button[data-mode="html"][aria-pressed="true"] { background: #ffd400; }
+    .mode-button[data-mode="css"][aria-pressed="true"] { background: #ff6542; }
+    .mode-button[data-mode="js"][aria-pressed="true"] { background: #00d9b8; }
+
+    .mode-button:hover { filter: brightness(0.92); }
+
+    button:focus-visible {
+      outline: 3px solid #8f2100;
+      outline-offset: 3px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .preview-frame {
+      display: block;
+      width: 100%;
+      height: 440px;
+      border: 2px solid #253247;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .source-panel {
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #151b24;
+      color: #ffffff;
+    }
+
+    .source-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: #273241;
+    }
+
+    .source-heading strong { font-size: 1.15rem; }
+
+    .source-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-label {
+      color: #e1e8f0;
+      font-size: 1rem;
+    }
+
+    .copy-button {
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 7px;
+      color: #111827;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-button[data-mode="html"] { background: #ffd400; }
+    .copy-button[data-mode="css"] { background: #ff6542; }
+    .copy-button[data-mode="js"] { background: #00d9b8; }
+
+    .source-code {
+      max-height: 390px;
+      margin: 0;
+      padding: 20px;
+      overflow: auto;
+      color: #fff1b8;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      tab-size: 2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .code-comment { color: #7ee787; }
+
+    .mode-description {
+      min-height: 32px;
+      margin: 28px 2px 0;
+      color: #111827;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .talk-card {
+      margin-top: 20px;
+      padding: 22px 26px;
+      background: #ffd400;
+      box-shadow: none;
+    }
+
+    .talk-card p {
+      margin: 0;
+      color: #111827;
+      font-size: 1.12rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .talk-card strong { color: #7a1b00; }
+
+    .try-it {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .try-it a {
+      color: #111827;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 700px) {
+      main { width: min(100% - 28px, 720px); padding-top: 32px; }
+      .language-grid { grid-template-columns: 1fr; gap: 10px; }
+      .language-card { padding: 20px; }
+      .demo-card { padding: 20px; }
+      .demo-heading { display: block; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .preview-frame { height: 340px; }
+      .source-code { max-height: 320px; font-size: 0.98rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>What makes a web page?</h1>
+    </header>
+
+    <section class="language-grid" aria-label="What each language does">
+      <article class="language-card">
+        <h2><span class="number">1</span> HTML — the structure</h2>
+        <p>HTML adds the content: titles, text, pictures and links.</p>
+      </article>
+      <article class="language-card">
+        <h2><span class="number">2</span> CSS — the style</h2>
+        <p>CSS changes how the page looks: colours, size and layout.</p>
+      </article>
+      <article class="language-card">
+        <h2><span class="number">3</span> JavaScript — the action</h2>
+        <p>JavaScript makes the page respond when we click or type.</p>
+      </article>
+    </section>
+
+    <section class="demo-card" aria-labelledby="demo-title">
+      <div class="demo-heading">
+        <div>
+          <h2 id="demo-title">One page, three steps</h2>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Choose a web page version">
+        <button class="mode-button" type="button" data-mode="html" aria-pressed="true">1. HTML only</button>
+        <button class="mode-button" type="button" data-mode="css" aria-pressed="false">2. Add CSS</button>
+        <button class="mode-button" type="button" data-mode="js" aria-pressed="false">3. Add JavaScript</button>
+      </div>
+
+      <div class="demo-grid">
+        <iframe class="preview-frame" title="Interactive example of a web page"></iframe>
+        <section class="source-panel" aria-labelledby="source-title">
+          <div class="source-heading">
+            <strong id="source-title">The code behind it</strong>
+            <div class="source-actions">
+              <span class="file-label">index.html</span>
+              <button class="copy-button" type="button">Copy code</button>
+            </div>
+          </div>
+          <pre class="source-code"><code></code></pre>
+        </section>
+      </div>
+      <p class="mode-description" aria-live="polite">HTML gives us the words and structure. It is simple, but has no special design yet.</p>
+    </section>
+
+    <aside class="talk-card" aria-label="Short presentation text">
+      <p><strong>In short:</strong> “HTML is the content, CSS is the design, and JavaScript is the action. Together, they make a web page.”</p>
+    </aside>
+    <p class="try-it"><a href="https://codi.link" target="_blank" rel="noopener noreferrer">Try it yourself!</a></p>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.mode-button');
+    const preview = document.querySelector('.preview-frame');
+    const description = document.querySelector('.mode-description');
+    const source = document.querySelector('.source-code code');
+    const fileLabel = document.querySelector('.file-label');
+    const copyButton = document.querySelector('.copy-button');
+    let currentMode = 'html';
+
+    const versions = {
+      html: {
+        description: 'HTML gives us the words and structure. It is simple, but has no special design yet.',
+        file: 'index.html',
+        code: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My first page</title>
+</head>
+<body>
+  <main>
+    <h1 style="font-size: 3rem">Hello, web!</h1>
+    <p style="font-size: 1.5rem">This is my first web page.</p>
+    <p style="font-size: 1.5rem">HTML gives the page its content.</p>
+  </main>
+</body>
+</html>`,
+        page: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My first page</title>
+</head>
+<body>
+  <main>
+    <h1 style="font-size: 3rem">Hello, web!</h1>
+    <p style="font-size: 1.5rem">This is my first web page.</p>
+    <p style="font-size: 1.5rem">HTML gives the page its content.</p>
+  </main>
+</body>
+</html>`
+      },
+      css: {
+        description: 'Now CSS adds colour, space and a clear style. The content is still the same.',
+        file: 'styles.css',
+        code: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #ffd400;
+  font-family: Arial, sans-serif;
+}
+main {
+  width: min(78%, 420px);
+  padding: 32px;
+  border: 3px solid #25251f;
+  border-radius: 16px;
+  background: #00d9b8;
+}
+h1 { color: #111827; }
+p { line-height: 1.6; }`,
+        page: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My first page</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #ffd400;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      width: min(78%, 420px);
+      padding: 32px;
+      border: 3px solid #25251f;
+      border-radius: 16px;
+      background: #00d9b8;
+    }
+    h1 { color: #111827; }
+    p { line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hello, web!</h1>
+    <p>This is my first web page.</p>
+    <p>HTML gives the page its content.</p>
+  </main>
+</body>
+</html>`
+      },
+      js: {
+        description: 'JavaScript creates buttons and makes the page respond when we click them.',
+        file: 'script.js',
+        code: `const main = document.querySelector('main');
+const buttonRow = document.createElement('div');
+buttonRow.className = 'button-row';
+
+// Create the buttons with JavaScript.
+const helloButton = document.createElement('button');
+helloButton.type = 'button';
+helloButton.textContent = 'Say hello';
+buttonRow.appendChild(helloButton);
+
+const counterButton = document.createElement('button');
+counterButton.type = 'button';
+counterButton.id = 'counter';
+counterButton.setAttribute('aria-label', 'Click counter');
+counterButton.textContent = '0';
+buttonRow.appendChild(counterButton);
+
+const message = document.createElement('p');
+message.id = 'message';
+message.textContent = 'Click the button!';
+
+main.appendChild(buttonRow);
+main.appendChild(message);
+
+let count = 0;
+
+// Listen for a click on the hello button.
+helloButton.addEventListener('click', function () {
+  // Show a new message on the page.
+  message.textContent =
+    'Hello! JavaScript made this happen.';
+});
+
+// Add one each time the counter is clicked.
+counterButton.addEventListener('click', function () {
+  count = count + 1;
+  counterButton.textContent = count;
+});`,
+        page: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My first page</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #ffd400;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      width: min(78%, 420px);
+      padding: 32px;
+      border: 3px solid #25251f;
+      border-radius: 16px;
+      background: #00d9b8;
+    }
+    h1 { color: #111827; }
+    p { line-height: 1.6; }
+    #message {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    button {
+      padding: 14px 22px;
+      border-radius: 8px;
+      background: #ff6542;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #counter {
+      width: 54px;
+      height: 54px;
+      padding: 0;
+      border: 2px solid #111827;
+      border-radius: 50%;
+      background: #ffd400;
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hello, web!</h1>
+    <p>This is my first web page.</p>
+    <p>HTML gives the page its content.</p>
+  </main>
+  <script>
+    const main = document.querySelector('main');
+    const buttonRow = document.createElement('div');
+    buttonRow.className = 'button-row';
+
+    // Create the buttons with JavaScript.
+    const helloButton = document.createElement('button');
+    helloButton.type = 'button';
+    helloButton.textContent = 'Say hello';
+    buttonRow.appendChild(helloButton);
+
+    const counterButton = document.createElement('button');
+    counterButton.type = 'button';
+    counterButton.id = 'counter';
+    counterButton.setAttribute('aria-label', 'Click counter');
+    counterButton.textContent = '0';
+    buttonRow.appendChild(counterButton);
+
+    const message = document.createElement('p');
+    message.id = 'message';
+    message.textContent = 'Click the button!';
+
+    main.appendChild(buttonRow);
+    main.appendChild(message);
+
+    let count = 0;
+
+    // Listen for a click on the hello button.
+    helloButton.addEventListener('click', function () {
+      // Show a new message on the page.
+      message.textContent =
+        'Hello! JavaScript made this happen.';
+    });
+
+    // Add one each time the counter is clicked.
+    counterButton.addEventListener('click', function () {
+      count = count + 1;
+      counterButton.textContent = count;
+    });
+  <\/script>
+</body>
+</html>`
+      }
+    };
+
+    function showVersion(mode) {
+      const version = versions[mode];
+      currentMode = mode;
+      preview.srcdoc = version.page;
+      copyButton.dataset.mode = mode;
+      const escapedCode = version.code.replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+      source.innerHTML = escapedCode.replace(/(^|\n)(\s*\/\/.*)/g, '$1<span class="code-comment">$2</span>');
+      fileLabel.textContent = version.file;
+      description.textContent = version.description;
+
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      });
+    }
+
+    function copyWithFallback(text) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.setAttribute('readonly', '');
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.select();
+      const copied = document.execCommand('copy');
+      textArea.remove();
+      return copied;
+    }
+
+    copyButton.addEventListener('click', async () => {
+      const code = versions[currentMode].code;
+      let copied = false;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        } else {
+          copied = copyWithFallback(code);
+        }
+      } catch {
+        copied = copyWithFallback(code);
+      }
+
+      copyButton.textContent = copied ? 'Copied!' : 'Copy failed';
+      window.setTimeout(() => {
+        copyButton.textContent = 'Copy code';
+      }, 1800);
+    });
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => showVersion(button.dataset.mode));
+    });
+
+    showVersion('html');
+  </script>
+</body>
+</html>

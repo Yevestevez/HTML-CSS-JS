@@ -1,0 +1,5 @@
+# Keep only the demo and its README in this repository.
+*
+!.gitignore
+!index.html
+!README.md
